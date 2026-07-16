@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Contrato WSDL del Inventory Service.
+    Describe las operaciones SOAP disponibles para consultar
+    y actualizar información de inventario.
+-->
+<wsdl:definitions
+        xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+        xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+        xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+        xmlns:tns="http://open25.com/inventory"
+        targetNamespace="http://open25.com/inventory"
+        name="InventoryService">
+
+    <!--
+        Importación del esquema XSD que define
+        las estructuras de entrada y salida.
+    -->
+    <wsdl:types>
+        <xsd:schema>
+            <xsd:import
+                    namespace="http://open25.com/inventory"
+                    schemaLocation="inventory-service.xsd"/>
+        </xsd:schema>
+    </wsdl:types>
+
+    <!-- Mensaje de entrada para consultar inventario. -->
+    <wsdl:message name="ConsultarInventarioRequestMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:ConsultarInventarioRequest"/>
+    </wsdl:message>
+
+    <!-- Mensaje de salida para consultar inventario. -->
+    <wsdl:message name="ConsultarInventarioResponseMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:ConsultarInventarioResponse"/>
+    </wsdl:message>
+
+    <!-- Mensaje de entrada para actualizar inventario. -->
+    <wsdl:message name="ActualizarInventarioRequestMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:ActualizarInventarioRequest"/>
+    </wsdl:message>
+
+    <!-- Mensaje de salida para actualizar inventario. -->
+    <wsdl:message name="ActualizarInventarioResponseMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:ActualizarInventarioResponse"/>
+    </wsdl:message>
+
+    <!--
+        Define las operaciones ofrecidas por el servicio.
+    -->
+    <wsdl:portType name="InventoryPortType">
+
+        <wsdl:operation name="consultarInventario">
+            <wsdl:input
+                    message="tns:ConsultarInventarioRequestMessage"/>
+            <wsdl:output
+                    message="tns:ConsultarInventarioResponseMessage"/>
+        </wsdl:operation>
+
+        <wsdl:operation name="actualizarInventario">
+            <wsdl:input
+                    message="tns:ActualizarInventarioRequestMessage"/>
+            <wsdl:output
+                    message="tns:ActualizarInventarioResponseMessage"/>
+        </wsdl:operation>
+
+    </wsdl:portType>
+
+    <!--
+        Configuración SOAP del servicio utilizando
+        estilo document y transporte HTTP.
+    -->
+    <wsdl:binding
+            name="InventorySoapBinding"
+            type="tns:InventoryPortType">
+
+        <soap:binding
+                style="document"
+                transport="http://schemas.xmlsoap.org/soap/http"/>
+
+        <wsdl:operation name="consultarInventario">
+            <soap:operation
+                    soapAction="consultarInventario"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+
+        <wsdl:operation name="actualizarInventario">
+            <soap:operation
+                    soapAction="actualizarInventario"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+
+    </wsdl:binding>
+
+    <!--
+        Publicación simulada del servicio SOAP.
+    -->
+    <wsdl:service name="InventoryService">
+        <wsdl:port
+                name="InventorySoapPort"
+                binding="tns:InventorySoapBinding">
+            <soap:address
+                    location="http://localhost:8080/soap/inventory"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>

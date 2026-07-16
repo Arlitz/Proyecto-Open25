@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Contrato WSDL del Payment Service.
+    Describe las operaciones SOAP asociadas al procesamiento
+    y consulta de pagos del sistema Open25.
+-->
+<wsdl:definitions
+        xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+        xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+        xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+        xmlns:tns="http://open25.com/payment"
+        targetNamespace="http://open25.com/payment"
+        name="PaymentService">
+
+    <!-- Importación del archivo XSD del servicio. -->
+    <wsdl:types>
+        <xsd:schema>
+            <xsd:import
+                    namespace="http://open25.com/payment"
+                    schemaLocation="payment-service.xsd"/>
+        </xsd:schema>
+    </wsdl:types>
+
+    <!-- Mensajes para procesar pagos. -->
+    <wsdl:message name="ProcesarPagoRequestMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:ProcesarPagoRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="ProcesarPagoResponseMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:ProcesarPagoResponse"/>
+    </wsdl:message>
+
+    <!-- Mensajes para consultar pagos. -->
+    <wsdl:message name="ConsultarPagoRequestMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:ConsultarPagoRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="ConsultarPagoResponseMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:ConsultarPagoResponse"/>
+    </wsdl:message>
+
+    <!-- Operaciones publicadas por Payment Service. -->
+    <wsdl:portType name="PaymentPortType">
+
+        <wsdl:operation name="procesarPago">
+            <wsdl:input message="tns:ProcesarPagoRequestMessage"/>
+            <wsdl:output message="tns:ProcesarPagoResponseMessage"/>
+        </wsdl:operation>
+
+        <wsdl:operation name="consultarPago">
+            <wsdl:input message="tns:ConsultarPagoRequestMessage"/>
+            <wsdl:output message="tns:ConsultarPagoResponseMessage"/>
+        </wsdl:operation>
+
+    </wsdl:portType>
+
+    <!-- Configuración SOAP del Payment Service. -->
+    <wsdl:binding
+            name="PaymentSoapBinding"
+            type="tns:PaymentPortType">
+
+        <soap:binding
+                style="document"
+                transport="http://schemas.xmlsoap.org/soap/http"/>
+
+        <wsdl:operation name="procesarPago">
+            <soap:operation soapAction="procesarPago"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+
+        <wsdl:operation name="consultarPago">
+            <soap:operation soapAction="consultarPago"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+
+    </wsdl:binding>
+
+    <!-- Dirección simulada del servicio de pagos. -->
+    <wsdl:service name="PaymentService">
+        <wsdl:port
+                name="PaymentSoapPort"
+                binding="tns:PaymentSoapBinding">
+            <soap:address
+                    location="http://localhost:8080/soap/payments"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>

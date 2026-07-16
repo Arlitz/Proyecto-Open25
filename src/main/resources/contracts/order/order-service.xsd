@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Esquema XSD del Order Service.
+    Define los datos necesarios para crear y consultar pedidos.
+-->
+<xsd:schema
+        xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+        targetNamespace="http://open25.com/order"
+        xmlns:tns="http://open25.com/order"
+        elementFormDefault="qualified">
+
+    <!--
+        Elemento de entrada para registrar una nueva orden.
+    -->
+    <xsd:element name="CrearPedidoRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="orderNumber" type="xsd:string"/>
+                <xsd:element name="customerId" type="xsd:long"/>
+                <xsd:element name="totalAmount" type="xsd:decimal"/>
+                <xsd:element name="status" type="xsd:string"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!--
+        Respuesta generada después de registrar un pedido.
+    -->
+    <xsd:element name="CrearPedidoResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="orderId" type="xsd:long"/>
+                <xsd:element name="orderNumber" type="xsd:string"/>
+                <xsd:element name="status" type="xsd:string"/>
+                <xsd:element name="mensaje" type="xsd:string"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!--
+        Elemento de entrada para consultar un pedido.
+    -->
+    <xsd:element name="ConsultarPedidoRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="orderId" type="xsd:long"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!--
+        Información devuelta por la consulta de un pedido.
+    -->
+    <xsd:element name="ConsultarPedidoResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="orderId" type="xsd:long"/>
+                <xsd:element name="orderNumber" type="xsd:string"/>
+                <xsd:element name="customerId" type="xsd:long"/>
+                <xsd:element name="totalAmount" type="xsd:decimal"/>
+                <xsd:element name="status" type="xsd:string"/>
+                <xsd:element name="orderDate" type="xsd:dateTime"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!--
+        Elemento de entrada para modificar el estado del pedido.
+    -->
+    <xsd:element name="ActualizarEstadoPedidoRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="orderId" type="xsd:long"/>
+                <xsd:element name="status" type="xsd:string"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!--
+        Respuesta de la actualización del estado del pedido.
+    -->
+    <xsd:element name="ActualizarEstadoPedidoResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="resultado" type="xsd:string"/>
+                <xsd:element name="mensaje" type="xsd:string"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+</xsd:schema>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Esquema XSD del Inventory Service.
+    Define la estructura de datos utilizada para consultar
+    y actualizar el inventario de productos.
+-->
+<xsd:schema
+        xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+        targetNamespace="http://open25.com/inventory"
+        xmlns:tns="http://open25.com/inventory"
+        elementFormDefault="qualified">
+
+    <!--
+        Elemento de entrada para consultar el inventario
+        mediante el identificador del registro.
+    -->
+    <xsd:element name="ConsultarInventarioRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="inventoryId" type="xsd:long"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!--
+        Elemento de respuesta que devuelve la información
+        principal del inventario consultado.
+    -->
+    <xsd:element name="ConsultarInventarioResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="inventoryId" type="xsd:long"/>
+                <xsd:element name="productId" type="xsd:long"/>
+                <xsd:element name="currentStock" type="xsd:int"/>
+                <xsd:element name="minimumStock" type="xsd:int"/>
+                <xsd:element name="maximumStock" type="xsd:int"/>
+                <xsd:element name="stockStatus" type="xsd:string"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!--
+        Elemento de entrada utilizado para actualizar
+        la cantidad disponible de un producto.
+    -->
+    <xsd:element name="ActualizarInventarioRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="inventoryId" type="xsd:long"/>
+                <xsd:element name="currentStock" type="xsd:int"/>
+                <xsd:element name="stockStatus" type="xsd:string"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <!--
+        Elemento de respuesta de la operación de actualización.
+    -->
+    <xsd:element name="ActualizarInventarioResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="resultado" type="xsd:string"/>
+                <xsd:element name="mensaje" type="xsd:string"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+</xsd:schema>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Contrato WSDL del Order Service.
+    Describe las operaciones SOAP asociadas a la gestión de pedidos.
+-->
+<wsdl:definitions
+        xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+        xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+        xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+        xmlns:tns="http://open25.com/order"
+        targetNamespace="http://open25.com/order"
+        name="OrderService">
+
+    <!-- Importación del esquema de datos del servicio. -->
+    <wsdl:types>
+        <xsd:schema>
+            <xsd:import
+                    namespace="http://open25.com/order"
+                    schemaLocation="order-service.xsd"/>
+        </xsd:schema>
+    </wsdl:types>
+
+    <!-- Mensajes de creación de pedidos. -->
+    <wsdl:message name="CrearPedidoRequestMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:CrearPedidoRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="CrearPedidoResponseMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:CrearPedidoResponse"/>
+    </wsdl:message>
+
+    <!-- Mensajes de consulta de pedidos. -->
+    <wsdl:message name="ConsultarPedidoRequestMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:ConsultarPedidoRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="ConsultarPedidoResponseMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:ConsultarPedidoResponse"/>
+    </wsdl:message>
+
+    <!-- Mensajes de actualización del estado. -->
+    <wsdl:message name="ActualizarEstadoPedidoRequestMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:ActualizarEstadoPedidoRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="ActualizarEstadoPedidoResponseMessage">
+        <wsdl:part
+                name="parameters"
+                element="tns:ActualizarEstadoPedidoResponse"/>
+    </wsdl:message>
+
+    <!-- Operaciones disponibles en el Order Service. -->
+    <wsdl:portType name="OrderPortType">
+
+        <wsdl:operation name="crearPedido">
+            <wsdl:input message="tns:CrearPedidoRequestMessage"/>
+            <wsdl:output message="tns:CrearPedidoResponseMessage"/>
+        </wsdl:operation>
+
+        <wsdl:operation name="consultarPedido">
+            <wsdl:input message="tns:ConsultarPedidoRequestMessage"/>
+            <wsdl:output message="tns:ConsultarPedidoResponseMessage"/>
+        </wsdl:operation>
+
+        <wsdl:operation name="actualizarEstadoPedido">
+            <wsdl:input
+                    message="tns:ActualizarEstadoPedidoRequestMessage"/>
+            <wsdl:output
+                    message="tns:ActualizarEstadoPedidoResponseMessage"/>
+        </wsdl:operation>
+
+    </wsdl:portType>
+
+    <!-- Configuración del enlace SOAP. -->
+    <wsdl:binding
+            name="OrderSoapBinding"
+            type="tns:OrderPortType">
+
+        <soap:binding
+                style="document"
+                transport="http://schemas.xmlsoap.org/soap/http"/>
+
+        <wsdl:operation name="crearPedido">
+            <soap:operation soapAction="crearPedido"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+
+        <wsdl:operation name="consultarPedido">
+            <soap:operation soapAction="consultarPedido"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+
+        <wsdl:operation name="actualizarEstadoPedido">
+            <soap:operation soapAction="actualizarEstadoPedido"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+
+    </wsdl:binding>
+
+    <!-- Dirección simulada del servicio. -->
+    <wsdl:service name="OrderService">
+        <wsdl:port
+                name="OrderSoapPort"
+                binding="tns:OrderSoapBinding">
+            <soap:address
+                    location="http://localhost:8080/soap/orders"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>

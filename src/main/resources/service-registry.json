@@ -1,0 +1,130 @@
+{
+  "serviceRegistry": [
+    {
+      "name": "Category Service",
+      "baseUrl": "http://localhost:8080/api/categories",
+      "version": "v1.0",
+      "description": "Servicio encargado de gestionar las categorías de productos.",
+      "operations": [
+        "GET /api/categories",
+        "GET /api/categories/{id}",
+        "POST /api/categories",
+        "PUT /api/categories/{id}",
+        "DELETE /api/categories/{id}"
+      ]
+    },
+    {
+      "name": "Product Service",
+      "baseUrl": "http://localhost:8080/api/products",
+      "version": "v1.0",
+      "description": "Servicio encargado de gestionar el catálogo de productos.",
+      "operations": [
+        "GET /api/products",
+        "GET /api/products/{id}",
+        "POST /api/products",
+        "PUT /api/products/{id}",
+        "DELETE /api/products/{id}"
+      ]
+    },
+    {
+      "name": "Customer Service",
+      "baseUrl": "http://localhost:8080/api/customers",
+      "version": "v1.0",
+      "description": "Servicio encargado de gestionar la información de clientes.",
+      "operations": [
+        "GET /api/customers",
+        "GET /api/customers/{id}",
+        "POST /api/customers",
+        "PUT /api/customers/{id}",
+        "DELETE /api/customers/{id}"
+      ]
+    },
+    {
+      "name": "Inventory Service",
+      "baseUrl": "http://localhost:8080/api/inventories",
+      "version": "v1.0",
+      "description": "Servicio encargado de gestionar el stock e inventario de productos.",
+      "operations": [
+        "GET /api/inventories",
+        "GET /api/inventories/{id}",
+        "POST /api/inventories",
+        "PUT /api/inventories/{id}",
+        "DELETE /api/inventories/{id}"
+      ]
+    },
+    {
+      "name": "PurchaseOrder Service",
+      "baseUrl": "http://localhost:8080/api/orders",
+      "version": "v1.0",
+      "description": "Servicio encargado de gestionar los pedidos realizados por clientes.",
+      "operations": [
+        "GET /api/orders",
+        "GET /api/orders/{id}",
+        "POST /api/orders",
+        "PUT /api/orders/{id}",
+        "DELETE /api/orders/{id}"
+      ]
+    },
+    {
+      "name": "OrderDetail Service",
+      "baseUrl": "http://localhost:8080/api/order-details",
+      "version": "v1.0",
+      "description": "Servicio encargado de gestionar el detalle de productos incluidos en cada pedido.",
+      "operations": [
+        "GET /api/order-details",
+        "GET /api/order-details/{id}",
+        "POST /api/order-details",
+        "PUT /api/order-details/{id}",
+        "DELETE /api/order-details/{id}"
+      ]
+    },
+    {
+      "name": "Payment Service",
+      "baseUrl": "http://localhost:8080/api/payments",
+      "version": "v1.0",
+      "description": "Servicio encargado de gestionar los pagos asociados a los pedidos.",
+      "operations": [
+        "GET /api/payments",
+        "GET /api/payments/{id}",
+        "POST /api/payments",
+        "PUT /api/payments/{id}",
+        "DELETE /api/payments/{id}"
+      ]
+    },
+    {
+      "name": "Delivery Service",
+      "baseUrl": "http://localhost:8080/api/deliveries",
+      "version": "v1.0",
+      "description": "Servicio encargado de gestionar la entrega de pedidos.",
+      "operations": [
+        "GET /api/deliveries",
+        "GET /api/deliveries/{id}",
+        "POST /api/deliveries",
+        "PUT /api/deliveries/{id}",
+        "DELETE /api/deliveries/{id}"
+      ]
+    },
+    {
+      "name": "Notification Service",
+      "baseUrl": "http://localhost:8080/api/notifications",
+      "version": "v1.0",
+      "description": "Servicio encargado de gestionar notificaciones del sistema.",
+      "operations": [
+        "GET /api/notifications",
+        "GET /api/notifications/{id}",
+        "POST /api/notifications",
+        "PUT /api/notifications/{id}",
+        "DELETE /api/notifications/{id}"
+      ]
+    },
+    {
+      "name": "Audit Service",
+      "baseUrl": "http://localhost:8080/api/audit",
+      "version": "v1.0",
+      "description": "Servicio encargado de consultar los registros de auditoría del sistema.",
+      "operations": [
+        "GET /api/audit"
+      ]
+    }
+  ]
+}
